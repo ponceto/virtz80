@@ -127,6 +127,22 @@
 #define ST_H STATE.r_st.b.h
 #define ST_L STATE.r_st.b.l
 
+#define WZ_R STATE.r_wz.l.r
+#define WZ_P STATE.r_wz.w.h
+#define WZ_W STATE.r_wz.w.l
+#define WZ_X STATE.r_wz.b.x
+#define WZ_Y STATE.r_wz.b.y
+#define WZ_H STATE.r_wz.b.h
+#define WZ_L STATE.r_wz.b.l
+
+#define QF_R STATE.r_qf.l.r
+#define QF_P STATE.r_qf.w.h
+#define QF_W STATE.r_qf.w.l
+#define QF_X STATE.r_qf.b.x
+#define QF_Y STATE.r_qf.b.y
+#define QF_H STATE.r_qf.b.h
+#define QF_L STATE.r_qf.b.l
+
 #define OP_R STACK.r_op.l.r
 #define OP_P STACK.r_op.w.h
 #define OP_W STACK.r_op.w.l
@@ -134,14 +150,6 @@
 #define OP_Y STACK.r_op.b.y
 #define OP_H STACK.r_op.b.h
 #define OP_L STACK.r_op.b.l
-
-#define WZ_R STACK.r_wz.l.r
-#define WZ_P STACK.r_wz.w.h
-#define WZ_W STACK.r_wz.w.l
-#define WZ_X STACK.r_wz.b.x
-#define WZ_Y STACK.r_wz.b.y
-#define WZ_H STACK.r_wz.b.h
-#define WZ_L STACK.r_wz.b.l
 
 #define R0_R STACK.r_r0.l.r
 #define R0_P STACK.r_r0.w.h
@@ -360,6 +368,8 @@ auto Instance::reset() -> void
     PC_R     &= 0;
     IR_R     &= 0;
     ST_R     &= 0;
+    WZ_R     &= 0;
+    QF_R     &= 0;
     M_CYCLES &= 0;
     T_STATES &= 0;
     I_PERIOD &= 0;
@@ -369,7 +379,6 @@ auto Instance::clock() -> void
 {
     struct Stack {
         Register r_op;
-        Register r_wz;
         Register r_r0;
         Register r_r1;
         Register r_r2;
@@ -387,6 +396,7 @@ auto Instance::clock() -> void
 
 prolog:
     m_backup_pc();
+    m_backup_q();
     if(m_after_ei()) {
         goto check_hlt;
     }
@@ -422,6 +432,7 @@ check_int:
                 R1_L = R1_L;
                 m_mreq_rd(R1_W++, PC_L);
                 m_mreq_rd(R1_W++, PC_H);
+                m_load_rg(WZ_W, PC_W);
                 m_consume(5, 19);
                 break;
             default:
