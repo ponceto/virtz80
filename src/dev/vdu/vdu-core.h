@@ -56,7 +56,11 @@ class Instance
 public: // public interface
     Instance(Interface&);
 
+    Instance(Instance&&) = delete;
+
     Instance(const Instance&) = delete;
+
+    Instance& operator=(Instance&&) = delete;
 
     Instance& operator=(const Instance&) = delete;
 

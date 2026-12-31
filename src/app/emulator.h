@@ -44,7 +44,11 @@ class Emulator final
 public: // public interface
     Emulator();
 
+    Emulator(Emulator&&) = delete;
+
     Emulator(const Emulator&) = delete;
+
+    Emulator& operator=(Emulator&&) = delete;
 
     Emulator& operator=(const Emulator&) = delete;
 

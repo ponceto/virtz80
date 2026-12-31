@@ -38,7 +38,11 @@ class Terminal
 public: // public interface
     Terminal(int fd0, int fd1, int fd2);
 
+    Terminal(Terminal&&) = delete;
+
     Terminal(const Terminal&) = delete;
+
+    Terminal& operator=(Terminal&&) = delete;
 
     Terminal& operator=(const Terminal&) = delete;
 

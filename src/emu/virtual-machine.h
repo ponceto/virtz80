@@ -71,7 +71,11 @@ class VirtualMachine final
 public: // public interface
     VirtualMachine(VirtualMachineIface&);
 
+    VirtualMachine(VirtualMachine&&) = delete;
+
     VirtualMachine(const VirtualMachine&) = delete;
+
+    VirtualMachine& operator=(VirtualMachine&&) = delete;
 
     VirtualMachine& operator=(const VirtualMachine&) = delete;
 

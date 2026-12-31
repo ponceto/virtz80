@@ -28,7 +28,11 @@ class Application
 public: // public interface
     Application(const std::string& name);
 
+    Application(Application&&) = delete;
+
     Application(const Application&) = delete;
+
+    Application& operator=(Application&&) = delete;
 
     Application& operator=(const Application&) = delete;
 
