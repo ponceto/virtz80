@@ -100,6 +100,8 @@ private: // private cpu interface
 
     virtual auto cpu_iorq_wr(cpu::Instance&, uint16_t port, uint8_t data) -> uint8_t override final;
 
+    virtual auto cpu_advance_bus(cpu::Instance&, uint32_t t_states) -> void override final;
+
 private: // private mmu interface
     virtual auto mmu_char_wr(mmu::Instance&, uint8_t data) -> void override final;
 

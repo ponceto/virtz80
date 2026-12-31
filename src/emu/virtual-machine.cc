@@ -260,6 +260,10 @@ auto VirtualMachine::cpu_iorq_wr(cpu::Instance& cpu, uint16_t port, uint8_t data
     return iorq_wr();
 }
 
+auto VirtualMachine::cpu_advance_bus(cpu::Instance& cpu, uint32_t t_states) -> void
+{
+}
+
 auto VirtualMachine::mmu_char_wr(mmu::Instance& mmu, uint8_t data) -> void
 {
     _sio0.print(data);
