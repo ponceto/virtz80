@@ -23,8 +23,9 @@
 
 namespace mmu {
 
-class Instance;
-class Interface;
+struct State;
+class  Instance;
+class  Interface;
 
 }
 
@@ -63,7 +64,7 @@ namespace mmu {
 class Instance
 {
 public: // public interface
-    Instance(Interface&);
+    Instance(Interface& interface);
 
     Instance(Instance&&) = delete;
 
@@ -116,7 +117,7 @@ public: // public interface
 
     virtual ~Interface() = default;
 
-    virtual auto mmu_char_wr(Instance&, uint8_t data) -> void = 0;
+    virtual auto mmu_char_wr(Instance& instance, uint8_t data) -> void = 0;
 };
 
 }

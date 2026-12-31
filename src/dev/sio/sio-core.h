@@ -23,8 +23,9 @@
 
 namespace sio {
 
-class Instance;
-class Interface;
+struct State;
+class  Instance;
+class  Interface;
 
 }
 
@@ -56,7 +57,7 @@ namespace sio {
 class Instance
 {
 public: // public interface
-    Instance(Interface&, int rx, int tx);
+    Instance(Interface& interface, int rx, int tx);
 
     Instance(Instance&&) = delete;
 
@@ -111,7 +112,7 @@ public: // public interface
 
     virtual ~Interface() = default;
 
-    virtual auto sio_intr_rq(Instance&) -> void = 0;
+    virtual auto sio_intr_rq(Instance& instance) -> void = 0;
 };
 
 }

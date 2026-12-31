@@ -23,8 +23,9 @@
 
 namespace vdu {
 
-class Instance;
-class Interface;
+struct State;
+class  Instance;
+class  Interface;
 
 }
 
@@ -54,7 +55,7 @@ namespace vdu {
 class Instance
 {
 public: // public interface
-    Instance(Interface&);
+    Instance(Interface& interface);
 
     Instance(Instance&&) = delete;
 
@@ -99,9 +100,9 @@ public: // public interface
 
     virtual ~Interface() = default;
 
-    virtual auto vdu_sync_hs(Instance&, bool hsync) -> void = 0;
+    virtual auto vdu_sync_hs(Instance& instance, bool hsync) -> void = 0;
 
-    virtual auto vdu_sync_vs(Instance&, bool vsync) -> void = 0;
+    virtual auto vdu_sync_vs(Instance& instance, bool vsync) -> void = 0;
 };
 
 }
