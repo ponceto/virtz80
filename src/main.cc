@@ -71,7 +71,7 @@ int main(int argc, char* argv[])
         run(args);
     }
     catch(const std::exception& e) {
-        Console::error(e.what());
+        Console::error("%s", e.what());
         return EXIT_FAILURE;
     }
     catch(...) {
