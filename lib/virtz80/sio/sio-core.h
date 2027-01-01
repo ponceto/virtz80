@@ -1,5 +1,5 @@
 /*
- * mmu-core.h - Copyright (c) 2001-2027 - Olivier Poncet
+ * sio-core.h - Copyright (c) 2001-2027 - Olivier Poncet
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,14 +14,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __DEV_MMU_CORE_H__
-#define __DEV_MMU_CORE_H__
+#ifndef __VIRTZ80_SIO_CORE_H__
+#define __VIRTZ80_SIO_CORE_H__
 
 // ---------------------------------------------------------------------------
 // forward declarations
 // ---------------------------------------------------------------------------
 
-namespace mmu {
+namespace sio {
 
 struct State;
 class  Instance;
@@ -30,41 +30,34 @@ class  Interface;
 }
 
 // ---------------------------------------------------------------------------
-// mmu::Bank
+// sio::State
 // ---------------------------------------------------------------------------
 
-namespace mmu {
-
-struct Bank
-{
-    uint8_t data[16384];
-};
-
-}
-
-// ---------------------------------------------------------------------------
-// mmu::State
-// ---------------------------------------------------------------------------
-
-namespace mmu {
+namespace sio {
 
 struct State
 {
-    Bank bank[4];
+    int     rx      = -1; /* input file descriptor  */
+    int     tx      = -1; /* output file descriptor */
+    uint8_t status  =  0; /* status register        */
+    uint8_t control =  0; /* control register       */
+    uint8_t rx_data =  0; /* receive data register  */
+    uint8_t tx_data =  0; /* transmit data register */
+    uint8_t enabled =  0; /* is enabled             */
 };
 
 }
 
 // ---------------------------------------------------------------------------
-// mmu::Instance
+// sio::Instance
 // ---------------------------------------------------------------------------
 
-namespace mmu {
+namespace sio {
 
 class Instance
 {
 public: // public interface
-    Instance(Interface& interface);
+    Instance(Interface& interface, int rx, int tx);
 
     Instance(Instance&&) = delete;
 
@@ -80,13 +73,15 @@ public: // public interface
 
     auto clock() -> void;
 
-    auto rd_byte(uint16_t addr, uint8_t data) -> uint8_t;
+    auto rd_stat(uint8_t data) -> uint8_t;
 
-    auto wr_byte(uint16_t addr, uint8_t data) -> uint8_t;
+    auto wr_ctrl(uint8_t data) -> uint8_t;
 
-    auto load_bank(const std::string& filename, const int index) -> void;
+    auto rd_data(uint8_t data) -> uint8_t;
 
-    auto save_bank(const std::string& filename, const int index) -> void;
+    auto wr_data(uint8_t data) -> uint8_t;
+
+    auto print(uint8_t data) -> uint8_t;
 
     auto operator->() -> State*
     {
@@ -101,10 +96,10 @@ protected: // protected data
 }
 
 // ---------------------------------------------------------------------------
-// mmu::Interface
+// sio::Interface
 // ---------------------------------------------------------------------------
 
-namespace mmu {
+namespace sio {
 
 class Interface
 {
@@ -117,7 +112,7 @@ public: // public interface
 
     virtual ~Interface() = default;
 
-    virtual auto mmu_char_wr(Instance& instance, uint8_t data) -> void = 0;
+    virtual auto sio_intr_rq(Instance& instance) -> void = 0;
 };
 
 }
@@ -126,4 +121,4 @@ public: // public interface
 // End-Of-File
 // ---------------------------------------------------------------------------
 
-#endif /* __DEV_MMU_CORE_H__ */
+#endif /* __VIRTZ80_SIO_CORE_H__ */

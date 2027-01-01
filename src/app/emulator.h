@@ -18,7 +18,7 @@
 #define __APP_Emulator_h__
 
 #include "application.h"
-#include "emu/virtual-machine.h"
+#include "virtz80/emu/virtual-machine.h"
 
 // ---------------------------------------------------------------------------
 // aliases

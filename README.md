@@ -78,6 +78,8 @@ You can also use the `-j` option if you want to build in parallel with `GNU make
 make -j{number-of-jobs}
 ```
 
+The library is built as `lib/libvirtz80.a`, and the executable in `bin/`.
+
 To build the WASM version, please use `Makefile.wasm`:
 
 ```
@@ -139,19 +141,19 @@ Run the virtual machine with or without the `zexall` or `zexdoc` argument.
 It is strongly recommended to pass the `--turbo` option as the Zexall and Zexdoc tests can run for a very long time.
 
 ```
-./virtz80.bin --turbo
+./bin/virtz80.bin --turbo
 ```
 
 or
 
 ```
-./virtz80.bin --turbo zexall
+./bin/virtz80.bin --turbo zexall
 ```
 
 or
 
 ```
-./virtz80.bin --turbo zexdoc
+./bin/virtz80.bin --turbo zexdoc
 ```
 
 Expected result:
@@ -235,7 +237,7 @@ The virtual machine is able to run the Microsoft BASIC 4.7 from the original [Na
 Run the virtual machine with the `basic` argument.
 
 ```
-./virtz80.bin basic
+./bin/virtz80.bin basic
 ```
 
 Expected result:
@@ -258,7 +260,7 @@ The virtual machine is able to run the [Small Computer Monitor](https://smallcom
 Run the virtual machine with the `monitor` argument.
 
 ```
-./virtz80.bin monitor
+./bin/virtz80.bin monitor
 ```
 
 Expected result:
@@ -295,7 +297,7 @@ DEVICES, DIR, HELP, RESET
 To run the WASM version, you can use the Python built-in http server:
 
 ```
-emrun virtz80.html
+emrun bin/virtz80.html
 ```
 
 or use the `Makefile.wasm`:
@@ -307,7 +309,7 @@ make -f Makefile.wasm serve
 Expected results:
 
 ```
-emrun virtz80.html
+emrun bin/virtz80.html
 Now listening at http://0.0.0.0:6931/
 ```
 

@@ -28,9 +28,12 @@ CFLAGS   = -std=c99 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CXX      = g++
 CXXFLAGS = -std=c++14 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CPP      = cpp
-CPPFLAGS = -I. -I$(TOPDIR)/src -D_DEFAULT_SOURCE -D_FORTIFY_SOURCE=2 -DLSB_FIRST
+CPPFLAGS = -I. -I$(TOPDIR)/lib -I$(TOPDIR)/src -D_DEFAULT_SOURCE -D_FORTIFY_SOURCE=2 -DLSB_FIRST
 LD       = g++
-LDFLAGS  = -O2 -L.
+LDFLAGS  = -O2 -L. -L$(TOPDIR)/lib
+AR       = ar
+ARFLAGS  = cr
+RANLIB   = ranlib
 CP       = cp
 CPFLAGS  = -f
 RM       = rm
@@ -52,17 +55,47 @@ RMFLAGS  = -f
 
 all: build
 
-build: build_virtz80
+build: build_libvirtz80 build_virtz80
 	@echo "=== $@ ok ==="
 
-clean: clean_virtz80
+clean: clean_libvirtz80 clean_virtz80
 	@echo "=== $@ ok ==="
+
+# ----------------------------------------------------------------------------
+# libvirtz80 files
+# ----------------------------------------------------------------------------
+
+libvirtz80_LIBRARY = lib/libvirtz80.a
+
+libvirtz80_SOURCES = \
+	lib/virtz80/cpu/cpu-core.cc \
+	lib/virtz80/mmu/mmu-core.cc \
+	lib/virtz80/vdu/vdu-core.cc \
+	lib/virtz80/sio/sio-core.cc \
+	lib/virtz80/emu/virtual-machine.cc \
+	$(NULL)
+
+libvirtz80_HEADERS = \
+	lib/virtz80/cpu/cpu-core.h \
+	lib/virtz80/mmu/mmu-core.h \
+	lib/virtz80/vdu/vdu-core.h \
+	lib/virtz80/sio/sio-core.h \
+	lib/virtz80/emu/virtual-machine.h \
+	$(NULL)
+
+libvirtz80_OBJECTS = \
+	lib/virtz80/cpu/cpu-core.o \
+	lib/virtz80/mmu/mmu-core.o \
+	lib/virtz80/vdu/vdu-core.o \
+	lib/virtz80/sio/sio-core.o \
+	lib/virtz80/emu/virtual-machine.o \
+	$(NULL)
 
 # ----------------------------------------------------------------------------
 # virtz80 files
 # ----------------------------------------------------------------------------
 
-virtz80_PROGRAM = virtz80.bin
+virtz80_PROGRAM = bin/virtz80.bin
 
 virtz80_SOURCES = \
 	src/main.cc \
@@ -72,11 +105,6 @@ virtz80_SOURCES = \
 	src/app/program.cc \
 	src/app/terminal.cc \
 	src/app/emulator.cc \
-	src/dev/cpu/cpu-core.cc \
-	src/dev/mmu/mmu-core.cc \
-	src/dev/vdu/vdu-core.cc \
-	src/dev/sio/sio-core.cc \
-	src/emu/virtual-machine.cc \
 	$(NULL)
 
 virtz80_HEADERS = \
@@ -87,11 +115,6 @@ virtz80_HEADERS = \
 	src/app/program.h \
 	src/app/terminal.h \
 	src/app/emulator.h \
-	src/dev/cpu/cpu-core.h \
-	src/dev/mmu/mmu-core.h \
-	src/dev/vdu/vdu-core.h \
-	src/dev/sio/sio-core.h \
-	src/emu/virtual-machine.h \
 	$(NULL)
 
 virtz80_OBJECTS = \
@@ -102,28 +125,42 @@ virtz80_OBJECTS = \
 	src/app/program.o \
 	src/app/terminal.o \
 	src/app/emulator.o \
-	src/dev/cpu/cpu-core.o \
-	src/dev/mmu/mmu-core.o \
-	src/dev/vdu/vdu-core.o \
-	src/dev/sio/sio-core.o \
-	src/emu/virtual-machine.o \
 	$(NULL)
 
 virtz80_LDFLAGS = \
 	$(NULL)
 
 virtz80_LDADD = \
+	-lvirtz80 \
 	-lpthread \
 	-lm \
 	$(NULL)
 
 virtz80_CLEANFILES = \
-	virtz80.bin \
-	virtz80.data \
-	virtz80.html \
-	virtz80.wasm \
-	virtz80.js \
+	bin/virtz80.bin \
+	bin/virtz80.data \
+	bin/virtz80.html \
+	bin/virtz80.wasm \
+	bin/virtz80.js \
 	$(NULL)
+
+# ----------------------------------------------------------------------------
+# build libvirtz80
+# ----------------------------------------------------------------------------
+
+build_libvirtz80: $(libvirtz80_LIBRARY)
+
+$(libvirtz80_LIBRARY): $(libvirtz80_OBJECTS)
+	$(RM) $(RMFLAGS) $(libvirtz80_LIBRARY)
+	$(AR) $(ARFLAGS) $(libvirtz80_LIBRARY) $(libvirtz80_OBJECTS)
+	$(RANLIB) $(libvirtz80_LIBRARY)
+
+# ----------------------------------------------------------------------------
+# clean libvirtz80
+# ----------------------------------------------------------------------------
+
+clean_libvirtz80:
+	$(RM) $(RMFLAGS) $(libvirtz80_LIBRARY) $(libvirtz80_OBJECTS)
 
 # ----------------------------------------------------------------------------
 # build virtz80
@@ -131,7 +168,7 @@ virtz80_CLEANFILES = \
 
 build_virtz80: $(virtz80_PROGRAM)
 
-$(virtz80_PROGRAM): $(virtz80_OBJECTS)
+$(virtz80_PROGRAM): $(libvirtz80_LIBRARY) $(virtz80_OBJECTS)
 	$(LD) $(LDFLAGS) $(virtz80_LDFLAGS) -o $(virtz80_PROGRAM) $(virtz80_OBJECTS) $(virtz80_LDADD)
 
 # ----------------------------------------------------------------------------

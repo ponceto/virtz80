@@ -14,13 +14,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-#ifndef __EMU_VirtualMachine_h__
-#define __EMU_VirtualMachine_h__
+#ifndef __VIRTZ80_VirtualMachine_h__
+#define __VIRTZ80_VirtualMachine_h__
 
-#include "dev/cpu/cpu-core.h"
-#include "dev/mmu/mmu-core.h"
-#include "dev/vdu/vdu-core.h"
-#include "dev/sio/sio-core.h"
+#include "virtz80/cpu/cpu-core.h"
+#include "virtz80/mmu/mmu-core.h"
+#include "virtz80/vdu/vdu-core.h"
+#include "virtz80/sio/sio-core.h"
 
 // ---------------------------------------------------------------------------
 // forward declarations
@@ -155,4 +155,4 @@ public: // public interface
 // End-Of-File
 // ---------------------------------------------------------------------------
 
-#endif /* __EMU_VirtualMachine_h__ */
+#endif /* __VIRTZ80_VirtualMachine_h__ */
