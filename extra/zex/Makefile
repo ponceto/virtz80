@@ -22,15 +22,18 @@
 TOPDIR   = $(CURDIR)
 OPTLEVEL = -O2 -g
 WARNINGS = -Wall
-EXTRAS   =
+EXTRAS   = -fstack-protector-strong
 CC       = gcc
 CFLAGS   = -std=c99 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CXX      = g++
 CXXFLAGS = -std=c++14 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CPP      = cpp
-CPPFLAGS = -I. -I$(TOPDIR)/src -D_DEFAULT_SOURCE -D_FORTIFY_SOURCE=2
+CPPFLAGS = -I. -D_DEFAULT_SOURCE -D_FORTIFY_SOURCE=2
 LD       = g++
 LDFLAGS  = -L.
+AR       = ar
+ARFLAGS  = cr
+RANLIB   = ranlib
 CP       = cp
 CPFLAGS  = -f
 RM       = rm
@@ -68,8 +71,14 @@ zexall_SOURCES = \
 	zexall.cc \
 	$(NULL)
 
+zexall_HEADERS = \
+	$(NULL)
+
 zexall_OBJECTS = \
 	zexall.o \
+	$(NULL)
+
+zexall_LDFLAGS = \
 	$(NULL)
 
 zexall_LDADD = \
@@ -78,22 +87,6 @@ zexall_LDADD = \
 zexall_CLEANFILES = \
 	zexall.rom \
 	$(NULL)
-
-# ----------------------------------------------------------------------------
-# build zexall
-# ----------------------------------------------------------------------------
-
-build_zexall: $(zexall_PROGRAM)
-
-$(zexall_PROGRAM): $(zexall_OBJECTS)
-	$(LD) $(LDFLAGS) -o $(zexall_PROGRAM) $(zexall_OBJECTS) $(zexall_LDADD)
-
-# ----------------------------------------------------------------------------
-# clean zexall
-# ----------------------------------------------------------------------------
-
-clean_zexall:
-	$(RM) $(RMFLAGS) $(zexall_OBJECTS) $(zexall_PROGRAM) $(zexall_CLEANFILES)
 
 # ----------------------------------------------------------------------------
 # zexdoc files
@@ -105,8 +98,14 @@ zexdoc_SOURCES = \
 	zexdoc.cc \
 	$(NULL)
 
+zexdoc_HEADERS = \
+	$(NULL)
+
 zexdoc_OBJECTS = \
 	zexdoc.o \
+	$(NULL)
+
+zexdoc_LDFLAGS = \
 	$(NULL)
 
 zexdoc_LDADD = \
@@ -117,13 +116,29 @@ zexdoc_CLEANFILES = \
 	$(NULL)
 
 # ----------------------------------------------------------------------------
+# build zexall
+# ----------------------------------------------------------------------------
+
+build_zexall: $(zexall_PROGRAM)
+
+$(zexall_PROGRAM): $(zexall_OBJECTS)
+	$(LD) $(LDFLAGS) $(zexall_LDFLAGS) -o $(zexall_PROGRAM) $(zexall_OBJECTS) $(zexall_LDADD)
+
+# ----------------------------------------------------------------------------
+# clean zexall
+# ----------------------------------------------------------------------------
+
+clean_zexall:
+	$(RM) $(RMFLAGS) $(zexall_OBJECTS) $(zexall_PROGRAM) $(zexall_CLEANFILES)
+
+# ----------------------------------------------------------------------------
 # build zexdoc
 # ----------------------------------------------------------------------------
 
 build_zexdoc: $(zexdoc_PROGRAM)
 
 $(zexdoc_PROGRAM): $(zexdoc_OBJECTS)
-	$(LD) $(LDFLAGS) -o $(zexdoc_PROGRAM) $(zexdoc_OBJECTS) $(zexdoc_LDADD)
+	$(LD) $(LDFLAGS) $(zexdoc_LDFLAGS) -o $(zexdoc_PROGRAM) $(zexdoc_OBJECTS) $(zexdoc_LDADD)
 
 # ----------------------------------------------------------------------------
 # clean zexdoc
