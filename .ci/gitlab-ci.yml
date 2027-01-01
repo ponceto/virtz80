@@ -44,7 +44,7 @@ build_amd64:
   before_script:
     - ./.ci/ci-setup-debian.sh
   script:
-    - make clean && make -j$(nproc)
+    - ./.ci/ci-build-debian.sh
 
 # ----------------------------------------------------------------------------
 # build_arm64
@@ -61,7 +61,7 @@ build_arm64:
   before_script:
     - ./.ci/ci-setup-debian.sh
   script:
-    - make clean && make -j$(nproc)
+    - ./.ci/ci-build-debian.sh
 
 # ----------------------------------------------------------------------------
 # End-Of-File
