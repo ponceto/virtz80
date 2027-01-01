@@ -99,32 +99,32 @@ virtz80_PROGRAM = bin/virtz80.bin
 
 virtz80_SOURCES = \
 	src/main.cc \
-	src/app/application.cc \
-	src/app/console.cc \
-	src/app/globals.cc \
-	src/app/program.cc \
-	src/app/terminal.cc \
-	src/app/emulator.cc \
+	src/application.cc \
+	src/console.cc \
+	src/globals.cc \
+	src/program.cc \
+	src/terminal.cc \
+	src/emulator.cc \
 	$(NULL)
 
 virtz80_HEADERS = \
 	src/main.h \
-	src/app/application.h \
-	src/app/console.h \
-	src/app/globals.h \
-	src/app/program.h \
-	src/app/terminal.h \
-	src/app/emulator.h \
+	src/application.h \
+	src/console.h \
+	src/globals.h \
+	src/program.h \
+	src/terminal.h \
+	src/emulator.h \
 	$(NULL)
 
 virtz80_OBJECTS = \
 	src/main.o \
-	src/app/application.o \
-	src/app/console.o \
-	src/app/globals.o \
-	src/app/program.o \
-	src/app/terminal.o \
-	src/app/emulator.o \
+	src/application.o \
+	src/console.o \
+	src/globals.o \
+	src/program.o \
+	src/terminal.o \
+	src/emulator.o \
 	$(NULL)
 
 virtz80_LDFLAGS = \

@@ -33,9 +33,9 @@
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
 #endif
-#include "app/console.h"
-#include "app/program.h"
-#include "app/terminal.h"
+#include "console.h"
+#include "program.h"
+#include "terminal.h"
 
 using namespace app;
 
