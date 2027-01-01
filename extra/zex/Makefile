@@ -22,7 +22,7 @@
 TOPDIR   = $(CURDIR)
 OPTLEVEL = -O2 -g
 WARNINGS = -Wall
-EXTRAS   = -pthread
+EXTRAS   =
 CC       = gcc
 CFLAGS   = -std=c99 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CXX      = g++

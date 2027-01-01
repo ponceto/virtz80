@@ -22,7 +22,7 @@
 TOPDIR   = $(CURDIR)
 OPTLEVEL = -O2 -g
 WARNINGS = -Wall
-EXTRAS   = -pthread -fstack-protector-strong
+EXTRAS   = -fstack-protector-strong
 CC       = gcc
 CFLAGS   = -std=c99 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CXX      = g++
@@ -30,7 +30,7 @@ CXXFLAGS = -std=c++14 $(OPTLEVEL) $(WARNINGS) $(EXTRAS)
 CPP      = cpp
 CPPFLAGS = -I. -I$(TOPDIR)/lib -I$(TOPDIR)/src -D_DEFAULT_SOURCE -D_FORTIFY_SOURCE=2 -DLSB_FIRST
 LD       = g++
-LDFLAGS  = -O2 -L. -L$(TOPDIR)/lib
+LDFLAGS  = -L. -L$(TOPDIR)/lib
 AR       = ar
 ARFLAGS  = cr
 RANLIB   = ranlib
@@ -132,7 +132,6 @@ virtz80_LDFLAGS = \
 
 virtz80_LDADD = \
 	-lvirtz80 \
-	-lpthread \
 	-lm \
 	$(NULL)
 
